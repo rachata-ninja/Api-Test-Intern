@@ -1,0 +1,2 @@
+{"level":"warn","message":"[mb:2525] Running with --allowInjection set. See http://localhost:2525/docs/security for security info","timestamp":"2026-05-14T05:57:44.386Z"}
+{"level":"error","message":"[mb:2525] ::ffff:127.0.0.1:50646 transmission error X=> {\"errno\":-4077,\"code\":\"ECONNRESET\",\"syscall\":\"read\"}","timestamp":"2026-05-14T05:57:45.056Z"}

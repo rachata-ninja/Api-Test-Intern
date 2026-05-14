@@ -1,0 +1,108 @@
+{
+  "port": 4545,
+  "protocol": "http",
+  "name": "books-api",
+  "stubs": [
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "GET",
+            "path": "/books"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "inject": "function (request) {\n  var store = process.__booksApiStore;\n\n  if (!store) {\n    store = process.__booksApiStore = {\n      books: [\n        { id: 1, title: 'Clean Code', author: 'Robert C. Martin', year: 2008 },\n        { id: 2, title: 'The Pragmatic Programmer', author: 'Andrew Hunt', year: 1999 },\n        { id: 3, title: 'Refactoring', author: 'Martin Fowler', year: 2018 }\n      ],\n      nextId: 4\n    };\n  }\n\n  return {\n    statusCode: 200,\n    headers: { 'Content-Type': 'application/json; charset=utf-8' },\n    body: JSON.stringify(store.books)\n  };\n}"
+        }
+      ]
+    },
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "GET"
+          }
+        },
+        {
+          "matches": {
+            "path": "^/books/[0-9]+$"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "inject": "function (request) {\n  var store = process.__booksApiStore;\n\n  if (!store) {\n    store = process.__booksApiStore = {\n      books: [\n        { id: 1, title: 'Clean Code', author: 'Robert C. Martin', year: 2008 },\n        { id: 2, title: 'The Pragmatic Programmer', author: 'Andrew Hunt', year: 1999 },\n        { id: 3, title: 'Refactoring', author: 'Martin Fowler', year: 2018 }\n      ],\n      nextId: 4\n    };\n  }\n\n  var bookId = Number((request.path || '').split('?')[0].split('/').filter(Boolean)[1]);\n  var found = store.books.find(function (book) {\n    return book.id === bookId;\n  });\n\n  if (!found) {\n    return {\n      statusCode: 404,\n      headers: { 'Content-Type': 'application/json; charset=utf-8' },\n      body: JSON.stringify({ message: 'Book not found' })\n    };\n  }\n\n  return {\n    statusCode: 200,\n    headers: { 'Content-Type': 'application/json; charset=utf-8' },\n    body: JSON.stringify(found)\n  };\n}"
+        }
+      ]
+    },
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "POST",
+            "path": "/books"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "inject": "function (request) {\n  var store = process.__booksApiStore;\n\n  if (!store) {\n    store = process.__booksApiStore = {\n      books: [\n        { id: 1, title: 'Clean Code', author: 'Robert C. Martin', year: 2008 },\n        { id: 2, title: 'The Pragmatic Programmer', author: 'Andrew Hunt', year: 1999 },\n        { id: 3, title: 'Refactoring', author: 'Martin Fowler', year: 2018 }\n      ],\n      nextId: 4\n    };\n  }\n\n  var payload = typeof request.body === 'object' ? request.body : JSON.parse(request.body || '{}');\n  var created = {\n    id: store.nextId++,\n    title: payload.title || 'Untitled',\n    author: payload.author || 'Unknown',\n    year: payload.year || null\n  };\n\n  store.books.push(created);\n\n  return {\n    statusCode: 201,\n    headers: { 'Content-Type': 'application/json; charset=utf-8' },\n    body: JSON.stringify(created)\n  };\n}"
+        }
+      ]
+    },
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "PUT"
+          }
+        },
+        {
+          "matches": {
+            "path": "^/books/[0-9]+$"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "inject": "function (request) {\n  var store = process.__booksApiStore;\n\n  if (!store) {\n    store = process.__booksApiStore = {\n      books: [\n        { id: 1, title: 'Clean Code', author: 'Robert C. Martin', year: 2008 },\n        { id: 2, title: 'The Pragmatic Programmer', author: 'Andrew Hunt', year: 1999 },\n        { id: 3, title: 'Refactoring', author: 'Martin Fowler', year: 2018 }\n      ],\n      nextId: 4\n    };\n  }\n\n  var bookId = Number((request.path || '').split('?')[0].split('/').filter(Boolean)[1]);\n  var index = store.books.findIndex(function (book) {\n    return book.id === bookId;\n  });\n\n  if (index === -1) {\n    return {\n      statusCode: 404,\n      headers: { 'Content-Type': 'application/json; charset=utf-8' },\n      body: JSON.stringify({ message: 'Book not found' })\n    };\n  }\n\n  var payload = typeof request.body === 'object' ? request.body : JSON.parse(request.body || '{}');\n  store.books[index] = {\n    id: bookId,\n    title: payload.title || store.books[index].title,\n    author: payload.author || store.books[index].author,\n    year: payload.year !== undefined ? payload.year : store.books[index].year\n  };\n\n  return {\n    statusCode: 200,\n    headers: { 'Content-Type': 'application/json; charset=utf-8' },\n    body: JSON.stringify(store.books[index])\n  };\n}"
+        }
+      ]
+    },
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "DELETE"
+          }
+        },
+        {
+          "matches": {
+            "path": "^/books/[0-9]+$"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "inject": "function (request) {\n  var store = process.__booksApiStore;\n\n  if (!store) {\n    store = process.__booksApiStore = {\n      books: [\n        { id: 1, title: 'Clean Code', author: 'Robert C. Martin', year: 2008 },\n        { id: 2, title: 'The Pragmatic Programmer', author: 'Andrew Hunt', year: 1999 },\n        { id: 3, title: 'Refactoring', author: 'Martin Fowler', year: 2018 }\n      ],\n      nextId: 4\n    };\n  }\n\n  var bookId = Number((request.path || '').split('?')[0].split('/').filter(Boolean)[1]);\n  var index = store.books.findIndex(function (book) {\n    return book.id === bookId;\n  });\n\n  if (index === -1) {\n    return {\n      statusCode: 404,\n      headers: { 'Content-Type': 'application/json; charset=utf-8' },\n      body: JSON.stringify({ message: 'Book not found' })\n    };\n  }\n\n  store.books.splice(index, 1);\n\n  return {\n    statusCode: 204,\n    body: ''\n  };\n}"
+        }
+      ]
+    },
+    {
+      "predicates": [],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 404,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8"
+            },
+            "body": "{\"message\":\"Route not found\"}"
+          }
+        }
+      ]
+    }
+  ]
+}

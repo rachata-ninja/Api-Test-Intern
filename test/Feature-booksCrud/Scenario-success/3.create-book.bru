@@ -1,0 +1,24 @@
+meta {
+  name: Create Book From Data
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/books
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "",
+    "author": "",
+    "year": 0
+  }
+}
+
+tests {
+  test("creates a book from iteration data", function () {
+  });
+}

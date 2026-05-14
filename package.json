@@ -1,0 +1,12 @@
+{
+  "name": "books-api-mock-bruno",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mock": "node scripts/start-books-mock.mjs"
+  },
+  "dependencies": {
+    "@usebruno/cli": "^3.3.0",
+    "mountebank": "^2.9.1"
+  }
+}

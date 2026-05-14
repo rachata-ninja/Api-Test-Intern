@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "books-api-test",
+  "type": "collection",
+  "ignore": [
+    "data",
+    "environments"
+  ]
+}

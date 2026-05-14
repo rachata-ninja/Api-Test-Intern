@@ -1,0 +1,33 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "test-books",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"test:books"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "test"
+		},
+		{
+			"label": "test-books-scenarios",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"test:books:scenarios"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "test"
+		}
+	]
+}
